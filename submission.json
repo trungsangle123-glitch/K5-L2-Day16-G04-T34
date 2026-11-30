@@ -1,0 +1,23 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "G04-T34",
+  "track": "C",
+  "status": "partial",
+  "protocol": {
+    "pool": "kho-demo-C",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "Chon ngau nhien",
+      "seed": 16
+    },
+    "proposed": {
+      "name": "Chon tu nhieu cum anh",
+      "seed": 16
+    },
+    "split_rule": "Hai cach chon cung 15 anh tu kho ung vien demo.",
+    "verification_rule": "Mau duoc danh dau chua xac minh; can kiem tra bang mat truoc khi hoan tat.",
+    "k": 15,
+    "pair_review_rule": "Kiểm 5 cặp của mỗi cách theo cùng quy tắc.",
+    "hard_sample_rule": "Mau kho co doi tuong muc tieu bi che mot phan."
+  }
+}

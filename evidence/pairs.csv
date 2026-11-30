@@ -1,0 +1,11 @@
+method,left_id,right_id,near_duplicate,reference
+baseline,demo-b01,demo-b02,true,README.md
+baseline,demo-b03,demo-b04,true,README.md
+baseline,demo-b05,demo-b06,false,README.md
+baseline,demo-b09,demo-b10,true,README.md
+baseline,demo-b13,demo-b14,false,README.md
+proposed,demo-p01,demo-p02,false,README.md
+proposed,demo-p03,demo-p04,false,README.md
+proposed,demo-p05,demo-p06,false,README.md
+proposed,demo-p09,demo-p10,false,README.md
+proposed,demo-p13,demo-p14,false,README.md
