@@ -7,17 +7,17 @@
     "pool": "kho-demo-C",
     "evaluation_unit": "image",
     "baseline": {
-      "name": "Chon ngau nhien",
+      "name": "Chọn ngẫu nhiên 15 ảnh từ kho",
       "seed": 16
     },
     "proposed": {
-      "name": "Chon tu nhieu cum anh",
+      "name": "Embedding ResNet-50 + KMeans (15 cụm), mỗi cụm lấy ảnh gần tâm nhất",
       "seed": 16
     },
-    "split_rule": "Hai cach chon cung 15 anh tu kho ung vien demo.",
-    "verification_rule": "Mau duoc danh dau chua xac minh; can kiem tra bang mat truoc khi hoan tat.",
+    "split_rule": "Cả hai cách chọn 15 ảnh từ cùng một kho ứng viên (role=pool) chưa gán nhãn. Code chọn ảnh chỉ dùng ảnh và embedding, không dùng nhãn, group_id hay scene_id. Nhãn cảnh, mẫu khó và gần trùng chỉ được tạo sau khi chọn.",
+    "verification_rule": "Luật chốt trước khi xem ảnh. Cùng cảnh = cùng địa điểm và cùng phiên chụp (chênh không quá 10 phút); không xác định được thì scene_id=unknown và không tính là một cảnh. Chấm mù: người điều phối đổi sample_id sang mã trung tính R01–R30 (trộn với seed 16), người chấm không biết ảnh thuộc cách nào. Chỗ bất đồng được xem lại theo luật và thống nhất bằng thảo luận, số ca bất đồng ghi trong báo cáo.",
     "k": 15,
-    "pair_review_rule": "Kiểm 5 cặp của mỗi cách theo cùng quy tắc.",
-    "hard_sample_rule": "Mau kho co doi tuong muc tieu bi che mot phan."
+    "pair_review_rule": "Mỗi cách kiểm 5 cặp ở cùng các vị trí hạng, rút ngẫu nhiên với seed 16 từ 105 cặp có thể: 3–13, 4–12, 5–9, 6–7, 6–8. Gần trùng = cùng cảnh, cùng vật chính, cùng góc chụp, chỉ khác chi tiết nhỏ (bỏ một ảnh không mất thông tin đáng kể).",
+    "hard_sample_rule": "Mẫu khó khi đối tượng mục tiêu (lớp cần gán nhãn: nhóm điền khi có kho thật; nhiều đối tượng thì xét đối tượng lớn nhất) thỏa ít nhất một điều kiện: bị che hoặc cắt khỏi khung từ 30% diện tích trở lên, quá tối đến mức không vẽ được đường viền, hoặc mờ đến mức không nhận ra chi tiết đặc trưng. verified=false nghĩa là đã kiểm và không khó, không phải chưa kiểm."
   }
 }
