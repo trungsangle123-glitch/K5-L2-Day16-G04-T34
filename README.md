@@ -22,6 +22,7 @@ So sánh hai cách chọn cùng số ảnh. Đo mức đa dạng và xem mỗi c
 | --- | --- |
 | `group_id` | Trong `submission.json` là mã **nhóm học viên**. Trong `data_manifest.csv` là mã **cảnh, chuyến, phiên thu hoặc người tham gia** dùng để gom mẫu liên quan. Dùng `unknown` khi chưa xác định. |
 | `sample_id`, `source_item_id` | `sample_id` là mã nhóm đặt để nối manifest với các bảng minh chứng. `source_item_id` là mã mẫu tại nguồn. |
+| `image_url` | Link GitHub tới đúng tệp ảnh đã tải lên repo. `source_url` vẫn trỏ tới nguồn dữ liệu gốc. |
 | `role` | `train` = huấn luyện, `dev` = phát triển, `pool` = kho ứng viên hoặc nguồn đang phân tích, `test` = kiểm tra độc lập, `excluded` = loại khỏi thử nghiệm. Mẫu trong danh sách đã chọn phải thuộc `pool`. Tách các nhóm mẫu liên quan khi chúng thuộc những tập cần độc lập. |
 | Quyền sử dụng | Ghi nguồn, URL, giấy phép hoặc điều khoản dùng, mục đích dùng, ngày và người kiểm quyền. `rights_status` dùng `allowed`, `review` hoặc `blocked`. `share_allowed` dùng `yes`, `no` hoặc `review`. Đưa mẫu chưa rõ quyền dùng vào `excluded`. Chỉ chia sẻ tư liệu gốc khi có quyền chia sẻ. |
 | `seed`, `reference` | `seed` là số nguyên để có thể lặp lại lựa chọn ngẫu nhiên. Dùng `null` cho cách chạy tất định. `reference` ghi vị trí bằng chứng đã kiểm trong báo cáo hoặc tệp được phép chia sẻ. Các cờ trong CSV dùng `true` hoặc `false`. |
@@ -58,11 +59,11 @@ Các ID, số liệu và nguồn dưới đây là dữ liệu giả lập. Khi 
 }
 ```
 
-`data_manifest.csv` minh họa một dòng. Thêm một dòng cho mỗi mẫu dùng trong các bảng minh chứng.
+`data_manifest.csv` minh họa một dòng. Thêm một dòng cho mỗi mẫu trong kho; image_url trỏ tới tệp ảnh đã lưu trong repo.
 
 ```csv
-sample_id,source_name,source_url,source_version,source_item_id,access_date,license_ref,rights_status,approved_use,rights_checked_on,rights_checked_by,share_allowed,transformations,checksum,role,group_id
-img-01,DuLieuDemo,https://example.org/day16-demo,v1,goc-01,2026-11-29,Giay-phep-demo,allowed,lab,2026-11-29,Nguoi-kiem-demo,no,none,,pool,scene-01
+sample_id,source_name,source_url,source_version,source_item_id,access_date,license_ref,rights_status,approved_use,rights_checked_on,rights_checked_by,share_allowed,transformations,checksum,role,group_id,image_url
+img-01,DuLieuDemo,https://example.org/day16-demo,v1,goc-01,2026-11-29,Giay-phep-demo,allowed,lab,2026-11-29,Nguoi-kiem-demo,no,none,,pool,scene-01,https://example.org/assets/img-01.jpg
 ```
 
 Bảng `selected.csv` trích hai dòng đầu của mỗi cách. Với `K=15`, tiếp tục điền hạng 3 đến 15 cho mỗi cách, rồi thêm các cặp thực sự đã kiểm.
@@ -97,7 +98,7 @@ Trong các dòng minh họa, cặp đối chứng gần trùng còn cặp đề 
 
 ### Dữ liệu và quyền sử dụng
 
-[Dữ liệu hiện tại là dữ liệu demo giả lập, chưa dùng ảnh thật. Kho có 30 dòng manifest mẫu cho hai danh sách; mỗi cách chọn 15 ảnh, phân thành các group_id theo cảnh. Quyền dữ liệu đang ở trạng thái review, share_allowed=no và chưa được phép chia sẻ tư liệu gốc. Vì đây mới là khung partial, cần thay bằng kho ảnh có quyền allowed, xác nhận license, nguồn, checksum, nhãn hoặc annotation và consent trước khi nộp completed.]
+[Đã thêm 240 ảnh từ train.zip vào images/train và ghi từng ảnh vào data_manifest.csv: 180 ảnh BDD100K và 60 ảnh Vietnam Traffic Sign Detection. Ảnh được sao chép nguyên trạng; manifest có SHA-256, nguồn, trạng thái quyền và image_url. Điều kiện giấy phép BDD100K và ghi nhận Public Domain của bộ biển báo được ghi trong DATA_LICENSES.md. Các tệp evidence/selected.csv và evidence/pairs.csv hiện vẫn là minh chứng demo, chưa được chọn/kiểm lại theo pool ảnh thật; bài vẫn ở trạng thái partial.]
 
 ### Cài đặt và chạy lại
 
