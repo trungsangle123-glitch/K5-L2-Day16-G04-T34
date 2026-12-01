@@ -36,7 +36,7 @@ Các ID, số liệu và nguồn dưới đây là dữ liệu giả lập. Khi 
 ```json
 {
   "schema": "day16-codex-v1",
-  "group_id": "NHOM-DEMO",
+  "group_id": "G04-T34",
   "track": "C",
   "status": "completed",
   "protocol": {
