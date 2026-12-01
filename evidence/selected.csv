@@ -1,11 +1,11 @@
 method,rank,sample_id,verified,reference,scene_id
-baseline,1,bdd_night_000119,true,README.md,scene-08
-baseline,2,bdd_rainy_000048,true,README.md,scene-03
+baseline,1,bdd_night_000119,true,README.md,scene-08 v
+baseline,2,bdd_rainy_000048,true,README.md,scene-03 
 baseline,3,bdd_rainy_000056,false,README.md,scene-17
 baseline,4,bdd_night_000067,true,README.md,scene-25
 baseline,5,bdd_night_000189,true,README.md,scene-22
 baseline,6,bdd_daytime_000171,false,README.md,scene-13
-baseline,7,bdd_night_000230,true,README.md,scene-08
+baseline,7,bdd_night_000230,true,README.md,scene-08 v
 baseline,8,bdd_daytime_000030,false,README.md,scene-21
 baseline,9,bdd_night_000186,true,README.md,scene-24
 baseline,10,vn_sign_bbdc109e983304d652,false,README.md,scene-26

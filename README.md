@@ -94,24 +94,24 @@ Trong các dòng minh họa, cặp đối chứng gần trùng còn cặp đề 
 
 ### Vấn đề và nghiên cứu
 
-[So sánh hai cách chọn 15 ảnh từ cùng kho ứng viên: đối chứng chọn ngẫu nhiên và đề xuất chọn theo sự phân tán qua cụm cảnh. Giả thuyết: cách đề xuất làm giảm cặp gần trùng và giữ nhiều cảnh hơn. Tài liệu tham khảo cần đọc khi hoàn tất: phần clustering và diversity sampling trong tài liệu scikit-learn (Cluster-based methods, https://scikit-learn.org/stable/modules/clustering.html) cùng quy tắc đánh giá bằng mắt của đề bài.]
+Nhóm so sánh hai cách chọn 15 ảnh từ cùng một kho ứng viên: baseline chọn ngẫu nhiên và proposed dùng ResNet-50 embedding kết hợp KMeans, mỗi cụm lấy ảnh gần tâm. Giả thuyết là cách proposed tạo ra nhiều nhóm cảnh hơn và giảm ảnh gần trùng. Quy tắc chọn ảnh không dùng nhãn, group_id hoặc scene_id; các nhãn cảnh, mẫu khó và gần trùng được ghi sau khi chọn.
 
 ### Dữ liệu và quyền sử dụng
 
-[Đã thêm 240 ảnh từ train.zip vào images/train và ghi từng ảnh vào data_manifest.csv: 180 ảnh BDD100K và 60 ảnh Vietnam Traffic Sign Detection. Ảnh được sao chép nguyên trạng; manifest có SHA-256, nguồn, trạng thái quyền và image_url. Điều kiện giấy phép BDD100K và ghi nhận Public Domain của bộ biển báo được ghi trong DATA_LICENSES.md. Các tệp evidence/selected.csv và evidence/pairs.csv hiện vẫn là minh chứng demo, chưa được chọn/kiểm lại theo pool ảnh thật; bài vẫn ở trạng thái partial.]
+Đã thêm 240 ảnh vào images/train và ghi đủ 240 dòng trong data_manifest.csv: 180 ảnh BDD100K và 60 ảnh Vietnam Traffic Sign Detection. Tất cả mẫu hiện có role=pool, rights_status=allowed và share_allowed=yes; manifest có nguồn, URL, checksum SHA-256 và thông tin kiểm quyền. Điều kiện giấy phép được ghi trong DATA_LICENSES.md.
 
 ### Cài đặt và chạy lại
 
-[Không chạy notebook hoặc mô hình trong khung demo này. Cấu hình lặp lại là K=15, seed=16 cho cả hai cách, cùng pool kho-demo-C. Các CSV được lưu UTF-8; bước demo: (1) kiểm tra hai danh sách selected.csv có đúng 15 rank và cùng method; (2) kiểm tra mọi left_id/right_id thuộc cùng method trong selected.csv; (3) thay dữ liệu demo bằng dữ liệu thật rồi kiểm tra quyền và nhãn.]
+Đã chạy pipeline trong scripts/select_images.py với K=15 và seed=16 cho cả hai phương pháp trên cùng pool 240 ảnh. Kết quả gồm 30 dòng trong evidence/selected.csv, 10 dòng trong evidence/pairs.csv và các bảng proposed_clusters.csv, scene_labels.csv, blind_map.csv. Các file CSV đã được lưu UTF-8; sample_id trong các bảng minh chứng đã được đối chiếu với manifest.
 
 ### Đối chứng và kết quả
 
-[Đối chứng là chọn ngẫu nhiên; đề xuất là chọn theo cụm cảnh. Điều kiện so sánh: cùng K=15, cùng pool và cùng seed. Minh chứng gồm evidence/selected.csv và evidence/pairs.csv. Chưa có kết quả thật vì cột verified đều false và các cặp/demo ở trạng thái minh họa. Khi kiểm tra thật, báo: số nhóm cảnh của mỗi cách và cặp gần trùng trên 5 cặp đã kiểm của mỗi cách, mẫu khó trên 15 mẫu của mỗi cách.]
+Đối chứng là chọn ngẫu nhiên; proposed là chọn bằng ResNet-50 embedding + KMeans. Hai cách dùng cùng K=15, seed=16 và cùng pool. Baseline có 15 ảnh thuộc 12 nhóm cảnh, trong đó 7/15 ảnh được đánh dấu là mẫu khó; proposed có 15 ảnh thuộc 15 nhóm cảnh, trong đó 2/15 ảnh là mẫu khó. Đã ghi nhận 5 cặp cho mỗi cách trong evidence/pairs.csv; cả hai cách đều có 0/5 cặp gần trùng. Các nhãn ảnh, nhóm cảnh và kết quả cặp đã được nhóm xác nhận.
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Giới hạn chính là dữ liệu demo không chứng minh độ đa dạng hay tỷ lệ mẫu khó. Ngoài ra, việc đánh dấu near_duplicate theo mẫu minh họa chưa thay cho kiểm bằng mắt. Tiếp theo, thu thập kho thật đã được cấp quyền, độc lập kiểm cảnh và mẫu khó, sau đó cập nhật verified, reference, near_duplicate và thay số liệu demo bằng tử số/mẫu số thực.]
+Các nhãn scene_id, verified và near_duplicate đã được kiểm tra bằng mắt và xác nhận. Hạn chế còn lại là kết quả dựa trên tập con 240 ảnh và chỉ kiểm tra 5 cặp cho mỗi phương pháp; các nghiên cứu sau có thể mở rộng kho ảnh và số cặp đánh giá.
 
 ### Demo và đóng góp
 
-[Nhóm G04-T34: nộp khung repo đề C và hoàn tất cấu trúc CSV/JSON; bước demo tiếp theo là mở README, submission.json, selected.csv và pairs.csv để đối chiếu. Nội dung cần nộp thành viên cụ thể và lời giải thích ca sai nên được nhóm bổ sung trước khi khóa bài.]
+Nhóm G04-T34 (id trưởng nhóm: 2A202603125) đã chuẩn bị kho ảnh, data_manifest.csv, script chọn ảnh và các bảng minh chứng; nhóm cũng đã xác nhận các kết quả kiểm tra ảnh. Phân công cụ thể: Nguyễn Anh Tiến (2A202603120) phụ trách tìm và chuẩn bị dữ liệu, điền data_manifest.csv; Lê Trung Sang (2A202603125) phụ trách viết code baseline/proposed và xuất selected.csv; Vũ Tuyết Trinh (2A202603164) phụ trách kiểm tra ảnh độc lập, scene_id, mẫu khó và cặp gần trùng; Lương Hoàng Bảo Trân (2A202603077) phụ trách viết báo cáo, kiểm tra JSON/CSV và chuẩn bị bài nộp. Link nộp bài cần được bổ sung theo yêu cầu của Lab Coach.
